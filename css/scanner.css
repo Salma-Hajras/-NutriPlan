@@ -1,0 +1,274 @@
+/*  Scanner Hero (Search Header)  */
+.scanner-hero {
+  background: linear-gradient(to right, #059669, #0d9488);
+}
+
+.scanner-hero-subtitle {
+  opacity: 0.9;
+}
+
+.scanner-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.scanner-input {
+  padding: 14px 48px 14px 16px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  color: #111827;
+  font-size: 0.875rem;
+}
+
+.scanner-input::placeholder {
+  color: #6b7280;
+}
+
+.scanner-input:focus {
+  background: white;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+  outline: none;
+}
+
+.scanner-input-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.scanner-btn-light {
+  padding: 14px 24px;
+  background: white;
+  color: #047857;
+  border-radius: 12px;
+  font-weight: 600;
+  border: none;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.scanner-btn-light:hover {
+  background: #f3f4f6;
+  color: #047857;
+}
+
+.scanner-btn-amber {
+  padding: 14px 24px;
+  background: #f59e0b;
+  color: white;
+  border-radius: 12px;
+  font-weight: 600;
+  border: none;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.scanner-btn-amber:hover {
+  background: #d97706;
+  color: white;
+}
+
+/*  Nutri-Score Filter  */
+.nutri-score-filter {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border: none;
+  background-color: #f3f4f6;
+  color: #374151;
+  transition: all 0.2s;
+}
+
+.nutri-score-filter:hover {
+  background-color: #e5e7eb;
+}
+
+.nutri-score-filter.grade-a { background-color: #dcfce7; color: #15803d; }
+.nutri-score-filter.grade-a:hover { background-color: #bbf7d0; }
+
+.nutri-score-filter.grade-b { background-color: #ecfccb; color: #4d7c0f; }
+.nutri-score-filter.grade-b:hover { background-color: #d9f99d; }
+
+.nutri-score-filter.grade-c { background-color: #fef9c3; color: #a16207; }
+.nutri-score-filter.grade-c:hover { background-color: #fef08a; }
+
+.nutri-score-filter.grade-d { background-color: #ffedd5; color: #c2410c; }
+.nutri-score-filter.grade-d:hover { background-color: #fed7aa; }
+
+.nutri-score-filter.grade-e { background-color: #fee2e2; color: #b91c1c; }
+.nutri-score-filter.grade-e:hover { background-color: #fecaca; }
+
+.nutri-score-filter.active {
+  background-color: #059669;
+  color: white;
+}
+
+/*  Category Buttons  */
+#product-categories-scroll {
+  scrollbar-width: none;
+}
+
+#product-categories-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.product-category-btn {
+  flex-shrink: 0;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  color: white;
+  font-weight: 600;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.product-category-btn:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.product-category-btn.active {
+  outline: 3px solid rgba(0, 0, 0, 0.15);
+  outline-offset: 2px;
+}
+
+.prod-cat-cereal      { background: linear-gradient(135deg, #f59e0b, #f97316); }
+.prod-cat-beverage    { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+.prod-cat-snacks      { background: linear-gradient(135deg, #a855f7, #ec4899); }
+.prod-cat-dairy       { background: linear-gradient(135deg, #38bdf8, #3b82f6); }
+.prod-cat-fruits      { background: linear-gradient(135deg, #ef4444, #f43f5e); }
+.prod-cat-vegetables  { background: linear-gradient(135deg, #22c55e, #10b981); }
+.prod-cat-breads      { background: linear-gradient(135deg, #d97706, #eab308); }
+.prod-cat-meats       { background: linear-gradient(135deg, #dc2626, #e11d48); }
+.prod-cat-sauces      { background: linear-gradient(135deg, #f97316, #ef4444); }
+.prod-cat-cheese      { background: linear-gradient(135deg, #eab308, #facc15); }
+.prod-cat-yogurt      { background: linear-gradient(135deg, #818cf8, #a78bfa); }
+.prod-cat-chocolate   { background: linear-gradient(135deg, #92400e, #b45309); }
+.prod-cat-biscuits    { background: linear-gradient(135deg, #ca8a04, #eab308); }
+.prod-cat-icecream    { background: linear-gradient(135deg, #f472b6, #60a5fa); }
+.prod-cat-water       { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
+.prod-cat-soda        { background: linear-gradient(135deg, #c084fc, #f472b6); }
+.prod-cat-coffee      { background: linear-gradient(135deg, #78350f, #92400e); }
+.prod-cat-tea         { background: linear-gradient(135deg, #4ade80, #16a34a); }
+.prod-cat-fish        { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
+.prod-cat-plant       { background: linear-gradient(135deg, #22c55e, #15803d); }
+.prod-cat-chips       { background: linear-gradient(135deg, #fb923c, #ef4444); }
+.prod-cat-spreads     { background: linear-gradient(135deg, #b45309, #f59e0b); }
+.prod-cat-pastas      { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+.prod-cat-desserts    { background: linear-gradient(135deg, #f9a8d4, #f472b6); }
+.prod-cat-default     { background: linear-gradient(135deg, #9ca3af, #6b7280); }
+
+/*  Product Card   */
+.product-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.3s;
+  height: 100%;
+}
+
+.product-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.product-card-img-wrap {
+  position: relative;
+  height: 160px;
+  background: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.product-nutri-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: white;
+}
+
+.product-nutri-badge.grade-a { background-color: #22c55e; }
+.product-nutri-badge.grade-b { background-color: #84cc16; }
+.product-nutri-badge.grade-c { background-color: #eab308; }
+.product-nutri-badge.grade-d { background-color: #f97316; }
+.product-nutri-badge.grade-e { background-color: #ef4444; }
+.product-nutri-badge.grade-unknown { background-color: #9ca3af; }
+
+.product-card-body {
+  padding: 14px;
+}
+
+.product-card-body h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-card-brand {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 0;
+}
+
+
+
+/*  Product Detail Modal  */
+.modal-product-img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.nutrient-box {
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nutrient-label {
+  font-size: 0.8rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.nutrient-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #111827;
+}

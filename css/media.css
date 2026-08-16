@@ -1,0 +1,26 @@
+@media (min-width: 992px) {
+  #sidebar.sidebar-collapsed {
+    transform: translateX(-100%);
+  }
+}
+@media (max-width: 991px) {
+  #header {
+    margin-left: 0;
+  }
+}
+/*  Responsive: Weekly grid on small screens  */
+@media (max-width: 575px) {
+  #weekly-overview-grid {
+    row-gap: 8px;
+  }
+  #weekly-overview-grid > div {
+    flex: 0 0 33.333%;
+    max-width: 33.333%;
+  }
+}
+/*  Responsive  */
+@media (max-width: 575px) {
+  .scanner-hero .d-flex.flex-wrap.gap-3 {
+    flex-direction: column;
+  }
+}

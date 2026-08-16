@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NutriPlan-Product Scanner</title>
+
+    <!-- link bootstrap -->
+    <link href="./css/bootstrap.min.css" rel="stylesheet" />
+    <!-- link font awesome -->
+    <link rel="stylesheet" href="./css/all.min.css" />
+
+    <!-- link css  -->
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/scanner.css" />
+    <!-- link responsive css -->
+    <link rel="stylesheet" href="css/media.css" />
+  </head>
+  <body>
+    <!-- side bar -->
+    <div id="sidebar" class="bg-white border-end d-flex flex-column">
+      <!-- Logo + Close button -->
+      <div class="p-4 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+          <div
+            class="sidebar-logo d-flex align-items-center justify-content-center"
+          >
+            <i class="fa-solid fa-leaf text-white"></i>
+          </div>
+          <div class="flex-grow-1">
+            <h1 class="h5 fw-bold text-dark mb-0">NutriPlan</h1>
+            <p class="small text-secondary mb-0">Your Wellness Journey</p>
+          </div>
+          <button
+            id="sidebar-close-btn"
+            class="btn-icon d-lg-none"
+            title="Close menu"
+            type="button"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-grow-1 px-3 py-4 overflow-auto">
+        <p class="small fw-semibold text-secondary text-uppercase px-2 mb-3">
+          Main Menu
+        </p>
+        <ul class="nav flex-column gap-1">
+          <li class="nav-item">
+            <a
+              class="nav-link sidebar-link d-flex align-items-center gap-3"
+              href="index.html"
+            >
+              <i class="fa-solid fa-utensils"></i>
+              <span class="fw-medium">Meals &amp; Recipes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link sidebar-link active d-flex align-items-center gap-3"
+              href="scanner.html"
+            >
+              <i class="fa-solid fa-barcode"></i>
+              <span class="fw-semibold">Product Scanner</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link sidebar-link d-flex align-items-center gap-3"
+              href="food-log.html"
+            >
+              <i class="fa-solid fa-clipboard-list"></i>
+              <span class="fw-medium">Food Log</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- User info -->
+      <div class="p-3 border-top">
+        <div class="d-flex align-items-center gap-3 px-2">
+          <img
+            src="./images/32.jpg"
+            alt="User"
+            class="sidebar-avatar rounded-circle"
+          />
+          <div class="flex-grow-1">
+            <p class="fw-semibold small text-dark mb-0">Youssef Amir</p>
+            <p class="small text-secondary mb-0">Premium Member</p>
+          </div>
+          <i class="fa-solid fa-chevron-down text-secondary small"></i>
+        </div>
+      </div>
+    </div>
+
+    <div id="sidebar-overlay"></div>
+
+    <main id="main-content">
+      <!-- header  -->
+      <header id="header" class="bg-white border-bottom sticky-top">
+        <div class="px-4 py-3">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3 flex-grow-1">
+              <button
+                id="header-menu-btn"
+                class="d-lg-none"
+                title="Toggle menu"
+                type="button"
+              >
+                <i class="fa-solid fa-bars"></i>
+              </button>
+              <div>
+                <h1 class="h4 fw-bold text-dark mb-0">Product Scanner</h1>
+                <p class="small text-secondary mt-1 mb-0">
+                  Search packaged foods by name or barcode
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- products section -->
+      <section id="products-section" class="px-4 py-4 bg-light">
+        <div>
+          <!-- Search Hero -->
+          <div class="scanner-hero rounded-4 p-4 mb-4 text-white">
+            <h2 class="h4 fw-bold mb-2">
+              <i class="fa-solid fa-barcode me-2"></i>
+              Product Search &amp; Barcode Scanner
+            </h2>
+            <p class="mb-4 scanner-hero-subtitle">
+              Search for packaged food products to view nutrition information
+            </p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <div class="flex-grow-1 position-relative">
+                <input
+                  type="text"
+                  id="product-search-input"
+                  placeholder="Search by product name (e.g., Cheerios, Nutella, Coca-Cola...)"
+                  class="form-control scanner-input"
+                />
+                <i class="fa-solid fa-magnifying-glass scanner-input-icon"></i>
+              </div>
+              <button
+                id="search-product-btn"
+                class="btn scanner-btn-light"
+                type="button"
+              >
+                Search
+              </button>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 my-4">
+              <div class="flex-grow-1 scanner-divider"></div>
+              <span class="small scanner-hero-subtitle">or</span>
+              <div class="flex-grow-1 scanner-divider"></div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3">
+              <div class="flex-grow-1 position-relative">
+                <input
+                  type="text"
+                  id="barcode-input"
+                  placeholder="Enter barcode number (e.g., 7613034626844)"
+                  class="form-control scanner-input"
+                />
+                <i class="fa-solid fa-barcode scanner-input-icon"></i>
+              </div>
+              <button
+                id="lookup-barcode-btn"
+                class="btn scanner-btn-amber"
+                type="button"
+              >
+                <i class="fa-solid fa-magnifying-glass me-2"></i>Lookup
+              </button>
+            </div>
+          </div>
+
+          <!-- Nutrition Grade Filter -->
+          <div class="d-flex align-items-center flex-wrap gap-3 mb-4">
+            <span class="small fw-semibold text-dark"
+              >Filter by Nutri-Score:</span
+            >
+            <div class="d-flex gap-2">
+              <button
+                class="nutri-score-filter active"
+                data-grade=""
+                type="button"
+              >
+                All
+              </button>
+              <button
+                class="nutri-score-filter grade-a"
+                data-grade="a"
+                type="button"
+              >
+                A
+              </button>
+              <button
+                class="nutri-score-filter grade-b"
+                data-grade="b"
+                type="button"
+              >
+                B
+              </button>
+              <button
+                class="nutri-score-filter grade-c"
+                data-grade="c"
+                type="button"
+              >
+                C
+              </button>
+              <button
+                class="nutri-score-filter grade-d"
+                data-grade="d"
+                type="button"
+              >
+                D
+              </button>
+              <button
+                class="nutri-score-filter grade-e"
+                data-grade="e"
+                type="button"
+              >
+                E
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Buttons -->
+          <div class="mb-4">
+            <h3 class="h6 fw-semibold text-dark mb-3">Browse by Category</h3>
+            <div
+              id="product-categories-scroll"
+              class="d-flex gap-3 overflow-auto pb-2"
+            >
+              <!-- الكاتيجوريز هتتحط هنا ديناميكيًا من الـ JS -->
+            </div>
+          </div>
+
+          <!-- Results Info -->
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <p id="products-count" class="small text-secondary mb-0">
+              Search for products to see results
+            </p>
+          </div>
+
+          <!-- Products Grid -->
+          <div class="row g-4" id="products-grid">
+            <!-- الكروت هتتحط هنا من الـ JS -->
+          </div>
+
+          <!-- Loading State -->
+          <div id="products-loading" class="d-none">
+            <div class="loading-state">
+              <div class="spinner"></div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="products-empty">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <i class="fa-solid fa-box-open"></i>
+              </div>
+              <p class="text-secondary fs-5 mb-1">No products to display</p>
+              <p class="text-secondary small mb-0">
+                Search for a product or browse by category
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div
+      class="modal fade"
+      id="product-detail-modal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 overflow-hidden">
+          <div class="modal-header border-0 pb-0">
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body pt-0">
+            <div class="text-center mb-3">
+              <img
+                id="modal-product-image"
+                src=""
+                alt=""
+                class="modal-product-img mb-3"
+              />
+              <h3
+                class="h5 fw-bold text-dark mb-1"
+                id="modal-product-name"
+              ></h3>
+              <p class="small text-secondary mb-2" id="modal-product-brand"></p>
+              <span
+                id="modal-product-grade"
+                class="product-nutri-badge position-static d-inline-flex"
+              ></span>
+            </div>
+            <hr />
+            <h4 class="h6 fw-semibold text-dark mb-3">
+              Nutrition Facts
+              <span class="small text-secondary fw-normal">(per 100g)</span>
+            </h4>
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="nutrient-box">
+                  <span class="nutrient-label">Calories</span>
+                  <span
+                    class="nutrient-value"
+                    id="modal-nutrient-calories"
+                  ></span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="nutrient-box">
+                  <span class="nutrient-label">Protein</span>
+                  <span
+                    class="nutrient-value"
+                    id="modal-nutrient-protein"
+                  ></span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="nutrient-box">
+                  <span class="nutrient-label">Carbs</span>
+                  <span class="nutrient-value" id="modal-nutrient-carbs"></span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="nutrient-box">
+                  <span class="nutrient-label">Fat</span>
+                  <span class="nutrient-value" id="modal-nutrient-fat"></span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="nutrient-box">
+                  <span class="nutrient-label">Sugar</span>
+                  <span class="nutrient-value" id="modal-nutrient-sugar"></span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="nutrient-box">
+                  <span class="nutrient-label">Fiber</span>
+                  <span class="nutrient-value" id="modal-nutrient-fiber"></span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="nutrient-box">
+                  <span class="nutrient-label">Sodium</span>
+                  <span
+                    class="nutrient-value"
+                    id="modal-nutrient-sodium"
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/config.js"></script>
+    <script src="./js/shared.js"></script>
+    <script src="./js/scanner.js"></script>
+  </body>
+</html>

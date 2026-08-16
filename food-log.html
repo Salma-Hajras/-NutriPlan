@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NutriPlan - Food Log</title>
+    <!-- link bootstrap -->
+    <link href="./css/bootstrap.min.css" rel="stylesheet" />
+    <!-- link font awesome -->
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <!-- link css -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/food-log.css" />
+  </head>
+  <body>
+    <!-- side bar -->
+    <div id="sidebar" class="bg-white border-end d-flex flex-column">
+      <!-- Logo + Close button -->
+      <div class="p-4 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+          <div
+            class="sidebar-logo d-flex align-items-center justify-content-center"
+          >
+            <i class="fa-solid fa-leaf text-white"></i>
+          </div>
+          <div class="flex-grow-1">
+            <h1 class="h5 fw-bold text-dark mb-0">NutriPlan</h1>
+            <p class="small text-secondary mb-0">Your Wellness Journey</p>
+          </div>
+          <button
+            id="sidebar-close-btn"
+            class="btn-icon d-lg-none"
+            title="Close menu"
+            type="button"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-grow-1 px-3 py-4 overflow-auto">
+        <p class="small fw-semibold text-secondary text-uppercase px-2 mb-3">
+          Main Menu
+        </p>
+        <ul class="nav flex-column gap-1">
+          <li class="nav-item">
+            <a
+              class="nav-link sidebar-link d-flex align-items-center gap-3"
+              href="index.html"
+            >
+              <i class="fa-solid fa-utensils"></i>
+              <span class="fw-medium">Meals &amp; Recipes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link sidebar-link d-flex align-items-center gap-3"
+              href="scanner.html"
+            >
+              <i class="fa-solid fa-barcode"></i>
+              <span class="fw-medium">Product Scanner</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link sidebar-link active d-flex align-items-center gap-3"
+              href="food-log.html"
+            >
+              <i class="fa-solid fa-clipboard-list"></i>
+              <span class="fw-semibold">Food Log</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- User info -->
+      <div class="p-3 border-top">
+        <div class="d-flex align-items-center gap-3 px-2">
+          <img
+            src="./images/32.jpg"
+            alt="User"
+            class="sidebar-avatar rounded-circle"
+          />
+          <div class="flex-grow-1">
+            <p class="fw-semibold small text-dark mb-0">Youssef Amir</p>
+            <p class="small text-secondary mb-0">Premium Member</p>
+          </div>
+          <i class="fa-solid fa-chevron-down text-secondary small"></i>
+        </div>
+      </div>
+    </div>
+    <div id="sidebar-overlay"></div>
+
+    <main id="main-content">
+      <!-- header  -->
+      <header id="header" class="bg-white border-bottom sticky-top">
+        <div class="px-4 py-3">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3 flex-grow-1">
+              <button
+                id="header-menu-btn"
+                class="d-lg-none"
+                title="Toggle menu"
+                type="button"
+              >
+                <i class="fa-solid fa-bars"></i>
+              </button>
+              <div>
+                <h1 class="h4 fw-bold text-dark mb-0">Food Log</h1>
+                <p class="small text-secondary mt-1 mb-0">
+                  Track your daily nutrition and food intake
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- food log section -->
+      <section id="foodlog-section" class="px-4 py-4 bg-light">
+        <div>
+          <!-- Page Header -->
+          <div class="foodlog-hero rounded-4 p-4 mb-4 text-white">
+            <div
+              class="d-flex align-items-center justify-content-between flex-wrap gap-3"
+            >
+              <div>
+                <h2 class="h4 fw-bold mb-2">
+                  <i class="fa-solid fa-clipboard-list me-2"></i>
+                  Daily Food Log
+                </h2>
+                <p class="mb-0 foodlog-hero-subtitle">
+                  Track and monitor your daily nutrition intake
+                </p>
+              </div>
+              <div class="text-end">
+                <p class="small mb-0 foodlog-hero-subtitle">Today</p>
+                <p class="h5 fw-bold mb-0" id="foodlog-today-date">--</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Today's Summary with Progress -->
+          <div
+            id="foodlog-today-section"
+            class="bg-white rounded-4 p-4 mb-4 border"
+          >
+            <h3 class="h6 fw-bold text-dark mb-4">
+              <i class="fa-solid fa-fire me-2 text-orange"></i>
+              Today's Nutrition
+            </h3>
+
+            <!-- Progress Bars -->
+            <div class="row g-3 mb-4">
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="nutrient-progress-card">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-2"
+                  >
+                    <span class="small fw-medium text-dark">Calories</span>
+                    <span
+                      class="small nutrient-percent nutrient-percent-calories"
+                      id="calories-percent"
+                      >0%</span
+                    >
+                  </div>
+                  <div class="progress nutrient-progress mb-2">
+                    <div
+                      class="progress-bar nutrient-bar-calories"
+                      id="calories-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                  <div
+                    class="d-flex align-items-center justify-content-between small"
+                  >
+                    <span
+                      class="fw-bold nutrient-percent-calories"
+                      id="calories-value"
+                      >0 kcal</span
+                    >
+                    <span class="text-secondary">/ 2000 kcal</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="nutrient-progress-card">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-2"
+                  >
+                    <span class="small fw-medium text-dark">Protein</span>
+                    <span
+                      class="small nutrient-percent-protein"
+                      id="protein-percent"
+                      >0%</span
+                    >
+                  </div>
+                  <div class="progress nutrient-progress mb-2">
+                    <div
+                      class="progress-bar nutrient-bar-protein"
+                      id="protein-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                  <div
+                    class="d-flex align-items-center justify-content-between small"
+                  >
+                    <span
+                      class="fw-bold nutrient-percent-protein"
+                      id="protein-value"
+                      >0 g</span
+                    >
+                    <span class="text-secondary">/ 50 g</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="nutrient-progress-card">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-2"
+                  >
+                    <span class="small fw-medium text-dark">Carbs</span>
+                    <span
+                      class="small nutrient-percent-carbs"
+                      id="carbs-percent"
+                      >0%</span
+                    >
+                  </div>
+                  <div class="progress nutrient-progress mb-2">
+                    <div
+                      class="progress-bar nutrient-bar-carbs"
+                      id="carbs-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                  <div
+                    class="d-flex align-items-center justify-content-between small"
+                  >
+                    <span
+                      class="fw-bold nutrient-percent-carbs"
+                      id="carbs-value"
+                      >0 g</span
+                    >
+                    <span class="text-secondary">/ 250 g</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="nutrient-progress-card">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-2"
+                  >
+                    <span class="small fw-medium text-dark">Fat</span>
+                    <span class="small nutrient-percent-fat" id="fat-percent"
+                      >0%</span
+                    >
+                  </div>
+                  <div class="progress nutrient-progress mb-2">
+                    <div
+                      class="progress-bar nutrient-bar-fat"
+                      id="fat-bar"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                  <div
+                    class="d-flex align-items-center justify-content-between small"
+                  >
+                    <span class="fw-bold nutrient-percent-fat" id="fat-value"
+                      >0 g</span
+                    >
+                    <span class="text-secondary">/ 65 g</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logged Items -->
+            <div class="border-top pt-4">
+              <div
+                class="d-flex align-items-center justify-content-between mb-3"
+              >
+                <h4 class="small fw-semibold text-dark mb-0">
+                  Logged Items (<span id="logged-items-count">0</span>)
+                </h4>
+                <button
+                  id="add-food-btn"
+                  class="btn btn-sm foodlog-add-btn"
+                  type="button"
+                  data-bs-toggle="modal"
+                  data-bs-target="#add-food-modal"
+                >
+                  <i class="fa-solid fa-plus me-1"></i>Add Food
+                </button>
+              </div>
+
+              <div id="logged-items-list">
+                <!-- العناصر أو الـ empty state هتتحط هنا من الـ JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly Overview -->
+          <div class="bg-white rounded-4 p-4 mb-4 border">
+            <h3 class="h6 fw-bold text-dark mb-4">
+              <i class="fa-solid fa-calendar-week me-2 text-indigo"></i>
+              Weekly Overview
+            </h3>
+
+            <div class="row row-cols-7 g-2" id="weekly-overview-grid">
+              <!-- أيام الأسبوع هتتحط هنا من الـ JS -->
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+              <div class="bg-white rounded-4 p-3 border">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="stat-icon-box stat-icon-emerald">
+                    <i class="fa-solid fa-chart-line"></i>
+                  </div>
+                  <div>
+                    <p class="small text-secondary mb-0">Weekly Average</p>
+                    <p class="h5 fw-bold text-dark mb-0" id="stat-weekly-avg">
+                      0 kcal
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="bg-white rounded-4 p-3 border">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="stat-icon-box stat-icon-blue">
+                    <i class="fa-solid fa-utensils"></i>
+                  </div>
+                  <div>
+                    <p class="small text-secondary mb-0">
+                      Total Items This Week
+                    </p>
+                    <p class="h5 fw-bold text-dark mb-0" id="stat-total-items">
+                      0 items
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="bg-white rounded-4 p-3 border">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="stat-icon-box stat-icon-purple">
+                    <i class="fa-solid fa-bullseye"></i>
+                  </div>
+                  <div>
+                    <p class="small text-secondary mb-0">Days On Goal</p>
+                    <p class="h5 fw-bold text-dark mb-0" id="stat-days-on-goal">
+                      0 / 7
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Add Food Modal -->
+    <div
+      class="modal fade"
+      id="add-food-modal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Add Food to Log</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <form id="add-food-form">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label
+                  class="form-label small fw-semibold"
+                  for="food-name-input"
+                  >Food Name</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="food-name-input"
+                  placeholder="e.g., Grilled Chicken Breast"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label
+                  class="form-label small fw-semibold"
+                  for="food-calories-input"
+                  >Calories (kcal)</label
+                >
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  class="form-control"
+                  id="food-calories-input"
+                  placeholder="0"
+                  required
+                />
+              </div>
+              <div class="row g-2">
+                <div class="col-4">
+                  <label
+                    class="form-label small fw-semibold"
+                    for="food-protein-input"
+                    >Protein (g)</label
+                  >
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    class="form-control"
+                    id="food-protein-input"
+                    placeholder="0"
+                  />
+                </div>
+                <div class="col-4">
+                  <label
+                    class="form-label small fw-semibold"
+                    for="food-carbs-input"
+                    >Carbs (g)</label
+                  >
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    class="form-control"
+                    id="food-carbs-input"
+                    placeholder="0"
+                  />
+                </div>
+                <div class="col-4">
+                  <label
+                    class="form-label small fw-semibold"
+                    for="food-fat-input"
+                    >Fat (g)</label
+                  >
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    class="form-control"
+                    id="food-fat-input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+              <button
+                type="button"
+                class="btn btn-light"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn foodlog-add-btn-solid">
+                Add to Log
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/config.js"></script>
+    <script src="./js/shared.js"></script>
+    <script src="./js/food-log.js"></script>
+  </body>
+</html>

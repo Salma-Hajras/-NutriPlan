@@ -1,0 +1,268 @@
+/*  Back Button  */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.back-btn:hover {
+  color: #059669;
+}
+
+/*  Hero  */
+.meal-hero {
+  position: relative;
+}
+
+.meal-hero-media {
+  position: relative;
+  height: 320px;
+}
+
+.meal-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meal-hero-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.15) 60%, transparent);
+}
+
+.meal-hero-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.meal-hero-badge {
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: white;
+}
+
+.meal-hero-badge.badge-category { background-color: #10b981; }
+.meal-hero-badge.badge-area { background-color: #3b82f6; }
+
+.meal-hero-meta {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 575px) {
+  .meal-hero-media {
+    height: 260px;
+  }
+}
+
+/*  Action Buttons  */
+.meal-action-btn {
+  background-color: #2563eb;
+  color: white;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 12px 24px;
+  border: none;
+  transition: background-color 0.2s;
+}
+
+.meal-action-btn:hover {
+  background-color: #1d4ed8;
+  color: white;
+}
+
+.meal-action-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/*  Ingredients  */
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f9fafb;
+  transition: background-color 0.2s;
+}
+
+.ingredient-item:hover {
+  background: #ecfdf5;
+}
+
+.ingredient-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #059669;
+  flex-shrink: 0;
+}
+
+.ingredient-item label {
+  font-size: 0.9rem;
+  color: #374151;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.ingredient-item label .measure {
+  font-weight: 700;
+  color: #111827;
+}
+
+.ingredient-item.checked label {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+/*  Instructions  */
+.instruction-step {
+  display: flex;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  transition: background-color 0.2s;
+}
+
+.instruction-step:hover {
+  background: #f9fafb;
+}
+
+.instruction-step .step-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #059669;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.instruction-step p {
+  color: #374151;
+  line-height: 1.7;
+  margin-bottom: 0;
+  padding-top: 6px;
+}
+
+/*  Nutrition Card  */
+.meal-nutrition-card {
+  position: sticky;
+  top: 88px;
+}
+
+.nutrition-calories-box {
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+  margin-bottom: 16px;
+}
+
+.nutrition-calories-box .cal-label {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.nutrition-calories-box .cal-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #059669;
+  line-height: 1.2;
+}
+
+.nutrition-calories-box .cal-total {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.nutrient-row {
+  margin-bottom: 12px;
+}
+
+.nutrient-row .nutrient-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.nutrient-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.dot-protein { background-color: #10b981; }
+.dot-carbs { background-color: #3b82f6; }
+.dot-fat { background-color: #a855f7; }
+.dot-fiber { background-color: #f97316; }
+.dot-sugar { background-color: #ec4899; }
+.dot-satfat { background-color: #ef4444; }
+
+.nutrient-mini-bar {
+  height: 6px;
+  border-radius: 999px;
+  background-color: #f3f4f6;
+  overflow: hidden;
+}
+
+.nutrient-mini-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.fill-protein { background-color: #10b981; }
+.fill-carbs { background-color: #3b82f6; }
+.fill-fat { background-color: #a855f7; }
+.fill-fiber { background-color: #f97316; }
+.fill-sugar { background-color: #ec4899; }
+.fill-satfat { background-color: #ef4444; }
+
+.nutrition-other-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  font-size: 0.85rem;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.nutrition-other-grid .other-label {
+  color: #6b7280;
+}
+
+.nutrition-other-grid .other-value {
+  font-weight: 600;
+  color: #111827;
+}
+
+.nutrition-unavailable {
+  text-align: center;
+  padding: 24px 8px;
+  color: #9ca3af;
+}
+
+.nutrition-unavailable i {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  display: block;
+}

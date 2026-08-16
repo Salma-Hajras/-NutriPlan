@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NutriPlan - Recipe Details</title>
+
+    <!-- link bootstrap -->
+    <link href="./css/bootstrap.min.css" rel="stylesheet" />
+    <!-- link font awesome -->
+    <link rel="stylesheet" href="./css/all.min.css" />
+
+    <!-- link css  -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/recipe-details.css" />
+  </head>
+  <body>
+    <!-- side bar -->
+    <div id="sidebar" class="bg-white border-end d-flex flex-column">
+      <!-- Logo + Close button -->
+      <div class="p-4 border-bottom">
+        <div class="d-flex align-items-center gap-3">
+          <div
+            class="sidebar-logo d-flex align-items-center justify-content-center"
+          >
+            <i class="fa-solid fa-leaf text-white"></i>
+          </div>
+          <div class="flex-grow-1">
+            <h1 class="h5 fw-bold text-dark mb-0">NutriPlan</h1>
+            <p class="small text-secondary mb-0">Your Wellness Journey</p>
+          </div>
+          <button
+            id="sidebar-close-btn"
+            class="btn-icon d-lg-none"
+            title="Close menu"
+            type="button"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-grow-1 px-3 py-4 overflow-auto">
+        <p class="small fw-semibold text-secondary text-uppercase px-2 mb-3">
+          Main Menu
+        </p>
+        <ul class="nav flex-column gap-1">
+          <li class="nav-item">
+            <a
+              class="nav-link sidebar-link active d-flex align-items-center gap-3"
+              href="index.html"
+            >
+              <i class="fa-solid fa-utensils"></i>
+              <span class="fw-semibold">Meals &amp; Recipes</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link sidebar-link d-flex align-items-center gap-3"
+              href="scanner.html"
+            >
+              <i class="fa-solid fa-barcode"></i>
+              <span class="fw-medium">Product Scanner</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link sidebar-link d-flex align-items-center gap-3"
+              href="food-log.html"
+            >
+              <i class="fa-solid fa-clipboard-list"></i>
+              <span class="fw-medium">Food Log</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- User info -->
+      <div class="p-3 border-top">
+        <div class="d-flex align-items-center gap-3 px-2">
+          <img
+            src="./images/32.jpg"
+            alt="User"
+            class="sidebar-avatar rounded-circle"
+          />
+          <div class="flex-grow-1">
+            <p class="fw-semibold small text-dark mb-0">Youssef Amir</p>
+            <p class="small text-secondary mb-0">Premium Member</p>
+          </div>
+          <i class="fa-solid fa-chevron-down text-secondary small"></i>
+        </div>
+      </div>
+    </div>
+
+    <div id="sidebar-overlay"></div>
+
+    <main id="main-content">
+      <!-- header  -->
+      <header id="header" class="bg-white border-bottom sticky-top">
+        <div class="px-4 py-3">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3 flex-grow-1">
+              <button
+                id="header-menu-btn"
+                class="d-lg-none"
+                title="Toggle menu"
+                type="button"
+              >
+                <i class="fa-solid fa-bars"></i>
+              </button>
+              <div>
+                <h1 class="h4 fw-bold text-dark mb-0">Recipe Details</h1>
+                <p class="small text-secondary mt-1 mb-0">
+                  Full recipe, ingredients &amp; nutrition
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- meal detail section -->
+      <section id="meal-detail-section" class="px-4 py-4 bg-light">
+        <div>
+          <!-- Back Button -->
+          <button id="back-to-meals-btn" class="back-btn mb-3" type="button">
+            <i class="fa-solid fa-arrow-left me-2"></i>
+            <span>Back to Recipes</span>
+          </button>
+
+          <!-- Loading State -->
+          <div id="meal-detail-loading" class="loading-state">
+            <div class="spinner"></div>
+          </div>
+
+          <!-- Error State -->
+          <div id="meal-detail-error" class="empty-state d-none">
+            <div class="empty-state-icon">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <p class="text-secondary fs-5 mb-1" id="meal-detail-error-title">
+              Something went wrong
+            </p>
+            <p
+              class="text-secondary small mb-0"
+              id="meal-detail-error-subtitle"
+            >
+              Please try again
+            </p>
+          </div>
+
+          <!-- Main Content -->
+          <div id="meal-detail-content" class="d-none">
+            <!-- Hero Section -->
+            <div class="meal-hero rounded-4 overflow-hidden shadow-sm mb-4">
+              <div class="meal-hero-media">
+                <img id="meal-hero-image" src="" alt="" />
+                <div class="meal-hero-gradient"></div>
+                <div class="meal-hero-overlay p-4">
+                  <div class="d-flex gap-2 mb-3" id="meal-hero-badges"></div>
+                  <h2
+                    class="h3 fw-bold text-white mb-3"
+                    id="meal-hero-title"
+                  ></h2>
+                  <div class="d-flex flex-wrap gap-4 meal-hero-meta">
+                    <span
+                      ><i class="fa-solid fa-clock me-2"></i
+                      ><span id="hero-time">~30 min</span></span
+                    >
+                    <span
+                      ><i class="fa-solid fa-utensils me-2"></i
+                      ><span id="hero-servings">-</span></span
+                    >
+                    <span
+                      ><i class="fa-solid fa-fire me-2"></i
+                      ><span id="hero-calories">-</span></span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <button
+                id="log-meal-btn"
+                class="btn meal-action-btn"
+                type="button"
+              >
+                <i class="fa-solid fa-clipboard-list me-2"></i>Log This Meal
+              </button>
+            </div>
+
+            <div class="row g-4">
+              <!-- Left Column -->
+              <div class="col-lg-8">
+                <!-- Ingredients -->
+                <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+                  <h3
+                    class="h6 fw-bold text-dark d-flex align-items-center mb-3"
+                  >
+                    <i class="fa-solid fa-list-check text-success me-2"></i>
+                    Ingredients
+                    <span
+                      class="small text-secondary fw-normal ms-auto"
+                      id="ingredients-count"
+                    ></span>
+                  </h3>
+                  <div class="row g-2" id="ingredients-list"></div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+                  <h3
+                    class="h6 fw-bold text-dark d-flex align-items-center mb-3"
+                  >
+                    <i class="fa-solid fa-shoe-prints text-success me-2"></i>
+                    Instructions
+                  </h3>
+                  <div id="instructions-list"></div>
+                </div>
+
+                <!-- Video -->
+                <div
+                  class="bg-white rounded-4 shadow-sm p-4 mb-4 d-none"
+                  id="video-section"
+                >
+                  <h3
+                    class="h6 fw-bold text-dark d-flex align-items-center mb-3"
+                  >
+                    <i class="fa-solid fa-video text-danger me-2"></i>
+                    Video Tutorial
+                  </h3>
+                  <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+                    <iframe
+                      id="meal-video-iframe"
+                      src=""
+                      title="Recipe video"
+                      allow="
+                        accelerometer;
+                        autoplay;
+                        clipboard-write;
+                        encrypted-media;
+                        gyroscope;
+                        picture-in-picture;
+                      "
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column -->
+              <div class="col-lg-4">
+                <div
+                  class="bg-white rounded-4 shadow-sm p-4 meal-nutrition-card"
+                >
+                  <h3
+                    class="h6 fw-bold text-dark d-flex align-items-center mb-3"
+                  >
+                    <i class="fa-solid fa-chart-pie text-success me-2"></i>
+                    Nutrition Facts
+                  </h3>
+                  <div id="nutrition-facts-container">
+                    <!-- loading / data / fallback من JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/config.js"></script>
+    <script src="./js/shared.js"></script>
+    <script src="./js/recipe-details.js"></script>
+  </body>
+</html>
